@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PersonalWEB  | Beranda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .video-background {
+            position: fixed; right: 0; bottom: 0; min-width: 100%; min-height: 100%; z-index: -100; object-fit: cover; filter: brightness(0.4);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.6); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.12); transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        .glass-card:hover { transform: translateY(-5px); background: rgba(30, 41, 59, 0.8); }
+        .nav-link { position: relative; color: #94a3b8; transition: color 0.3s ease; }
+        .nav-link:hover, .nav-link.active-nav { color: #f1f5f9; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: #38bdf8; transition: width 0.3s ease; }
+        .nav-link:hover::after, .nav-link.active-nav::after { width: 100%; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen flex flex-col">
+    <video autoplay loop muted playsInline class="video-background">
+        <source src="videobg.mp4" type="video/mp4">
+    </video>
+
+    <header class="sticky top-0 z-50 bg-slate-950/70 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="awal.html" class="text-2xl font-black text-white tracking-tighter">PERSONAL<span class="text-sky-400">WEB</span></a>
+            <nav class="flex items-center space-x-10 text-sm font-medium tracking-wide">
+                <a href="awal.html" class="nav-link active-nav">Beranda</a>
+                <a href="nilai.html" class="nav-link">Nilai</a>
+                <a href="tugas.html" class="nav-link">Tugas</a>
+                <a href="materi.html" class="nav-link">Materi & Soal</a>
+            </nav>
+            <div></div>
+        </div>
+    </header>
+
+    <main class="flex-grow py-12 px-6 max-w-7xl mx-auto w-full">
+        <div class="pt-20 pb-10 max-w-3xl space-y-5">
+            <h1 class="text-5xl font-extrabold text-white tracking-tight leading-tight">Louie's Personal Web</h1>
+            <p class="text-lg text-slate-300 font-light">Tempat sajak bersenandung dari berbagai arah.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6">
+            <a href="nilai.html" class="glass-card p-6 rounded-2xl cursor-pointer space-y-4 group block">
+                <div class="bg-sky-500/10 p-3 rounded-xl border border-sky-500/20 w-fit">
+                    <i class="fa-solid fa-chart-line text-xl text-sky-400"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white">Nilai</h3>
+                <p class="text-slate-400 text-sm">Tempat angka-angka menari diatas secarik kertas.</p>
+                <span class="text-sky-400 text-sm font-semibold group-hover:underline inline-block">Akses Data &rarr;</span>
+            </a>
+
+            <a href="tugas.html" class="glass-card p-6 rounded-2xl cursor-pointer space-y-4 group block">
+                <div class="bg-sky-500/10 p-3 rounded-xl border border-sky-500/20 w-fit">
+                    <i class="fa-solid fa-folder-open text-xl text-sky-400"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white">Arsip Tugas</h3>
+                <p class="text-slate-400 text-sm">Foto jawaban, kelola link Google Docs, dan referensi tugas kelompok.</p>
+                <span class="text-sky-400 text-sm font-semibold group-hover:underline inline-block">Buka Arsip &rarr;</span>
+            </a>
+
+            <a href="materi.html" class="glass-card p-6 rounded-2xl cursor-pointer space-y-4 group block">
+                <div class="bg-sky-500/10 p-3 rounded-xl border border-sky-500/20 w-fit">
+                    <i class="fa-solid fa-book-open text-xl text-sky-400"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white">Materi & Soal</h3>
+                <p class="text-slate-400 text-sm">Kumpulan rangkuman materi, dan prediksi soal.</p>
+                <span class="text-sky-400 text-sm font-semibold group-hover:underline inline-block">Pelajari &rarr;</span>
+            </a>
+        </div>
+    </main>
+</body>
+</html>

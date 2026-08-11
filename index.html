@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal C4 | Dashboard Kolaboratif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#0f172a',
+                        cardbg: 'rgba(30, 41, 59, 0.65)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Background video yang berjalan mulus */
+        .video-background {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -100;
+            object-fit: cover;
+            filter: brightness(0.45);
+        }
+
+        /* Transisi Halaman Smooth */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.35s ease-in-out, transform 0.35s ease-in-out;
+        }
+        .page-section.active-page {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Kartu Glassmorphism */
+        .glass-card {
+            background: var(--cardbg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            background: rgba(30, 41, 59, 0.85);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        /* Navigasi Link */
+        .nav-link {
+            position: relative;
+            color: #94a3b8;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active-nav {
+            color: #ffffff;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #38bdf8;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active-nav::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-darkbg text-slate-200 font-sans antialiased selection:bg-sky-900 min-h-screen flex flex-col">
+
+    <video autoplay loop muted playsInline class="video-background">
+        <source src="videobg.mp4" type="video/mp4">
+        Browser Anda tidak mendukung tag video.
+    </video>
+
+    <header class="sticky top-0 z-50 bg-darkbg/70 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="cursor-pointer flex items-center space-x-2" onclick="changePage('beranda')">
+                <span class="text-2xl font-black text-white tracking-tighter">PORTAL<span class="text-sky-400">C4</span></span>
+            </div>
+
+            <nav class="flex items-center space-x-10 text-sm font-medium tracking-wide">
+                <button onclick="changePage('beranda')" class="nav-link active-nav" id="nav-beranda">Beranda</button>
+                <button onclick="changePage('nilai')" class="nav-link" id="nav-nilai">Nilai & IPK</button>
+                <button onclick="changePage('tugas')" class="nav-link" id="nav-tugas">Arsip Tugas</button>
+                <button onclick="changePage('materi')" class="nav-link" id="nav-materi">Materi & Soal</button>
+            </nav>
+
+            <div class="flex items-center space-x-3 bg-white/5 px-4 py-2 rounded-xl border border-white/5">
+                <img src="kevin_profile.jpg" alt="Foto Profil" class="w-9 h-9 rounded-full object-cover border-2 border-sky-400/50">
+                <span class="text-sm font-medium text-white">Kevin W.</span>
+                <i class="fa-solid fa-chevron-down text-xs text-slate-500"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow py-12 px-6">
+
+        <section id="beranda" class="page-section active-page max-w-7xl mx-auto">
+            <div class="pt-24 pb-8 max-w-3xl space-y-4">
+                <h1 class="text-5xl font-extrabold text-white tracking-tight leading-tight">Ruang Kolaborasi C4</h1>
+                <p class="text-lg text-slate-300 font-light">Platform terpadu untuk mengelola data akademik, presensi, dan tugas bersama tim Anda. Transparan dan efisien.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+                <div onclick="changePage('nilai')" class="glass-card p-6 rounded-2xl cursor-pointer space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="bg-sky-500/10 p-3 rounded-xl border border-sky-500/20">
+                            <i class="fa-solid fa-chart-line text-xl text-sky-400"></i>
+                        </div>
+                        <span class="bg-emerald-500/10 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-500/20">Aktif</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Nilai & IPK</h3>
+                    <p class="text-slate-400 text-sm">Rekapitulasi nilai kolaboratif dan pemantauan IPK semester secara real-time.</p>
+                    <span class="text-sky-400 text-sm font-semibold">Akses Data &rarr;</span>
+                </div>
+
+                <div onclick="changePage('tugas')" class="glass-card p-6 rounded-2xl cursor-pointer space-y-3">
+                     <div class="flex items-center justify-between">
+                        <div class="bg-sky-500/10 p-3 rounded-xl border border-sky-500/20">
+                            <i class="fa-solid fa-folder-open text-xl text-sky-400"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Arsip Tugas</h3>
+                    <p class="text-slate-400 text-sm">Unggah, kelola, dan akses foto jawaban atau berkas tugas tim Anda dengan terorganisir.</p>
+                    <span class="text-sky-400 text-sm font-semibold">Buka Arsip &rarr;</span>
+                </div>
+
+                <div onclick="changePage('materi')" class="glass-card p-6 rounded-2xl cursor-pointer space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="bg-sky-500/10 p-3 rounded-xl border border-sky-500/20">
+                            <i class="fa-solid fa-book-open text-xl text-sky-400"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Materi & Soal</h3>
+                    <p class="text-slate-400 text-sm">Kumpulan rangkuman materi, catatan kolaboratif G-Docs, dan prediksi soal ujian.</p>
+                    <span class="text-sky-400 text-sm font-semibold">Pelajari &rarr;</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="nilai" class="page-section max-w-7xl mx-auto pt-6">
+            <div class="glass-card p-8 rounded-3xl space-y-6">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-white">Dasbor Nilai Kolaborator</h2>
+                    <button class="bg-sky-500 text-slate-950 font-semibold px-4 py-2 rounded-xl text-xs hover:bg-sky-400 transition">+ Tambah Data</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-slate-300">
+                        <thead class="text-xs text-slate-400 uppercase border-b border-white/5">
+                            <tr>
+                                <th class="py-3 px-4">Nama Kolaborator</th>
+                                <th class="py-3 px-4">Matematika Lanjut</th>
+                                <th class="py-3 px-4">Pemrograman Web</th>
+                                <th class="py-3 px-4">Statistika</th>
+                                <th class="py-3 px-4">IPK Semester</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5">
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="py-3 px-4 font-medium text-white">Kevin Widjaja</td>
+                                <td class="py-3 px-4">95</td>
+                                <td class="py-3 px-4">92</td>
+                                <td class="py-3 px-4">90</td>
+                                <td class="py-3 px-4 font-bold text-sky-400">3.85</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="py-3 px-4 font-medium text-white">Budi Santoso</td>
+                                <td class="py-3 px-4">88</td>
+                                <td class="py-3 px-4">95</td>
+                                <td class="py-3 px-4">85</td>
+                                <td class="py-3 px-4 font-bold text-sky-400">3.78</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="tugas" class="page-section max-w-7xl mx-auto pt-6">
+            <div class="glass-card p-8 rounded-3xl space-y-6">
+                <h2 class="text-2xl font-bold text-white">Arsip Foto Jawaban Tugas</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                     <div class="bg-slate-900/50 p-5 rounded-2xl border border-white/5 text-center space-y-2 hover:border-sky-400 cursor-pointer transition">
+                        <i class="fa-solid fa-folder text-3xl text-sky-400"></i>
+                        <p class="font-medium text-sm text-slate-200">Tugas Kalkulus</p>
+                        <p class="text-xs text-slate-500">12 File</p>
+                    </div>
+                </div>
+                <div class="border-2 border-dashed border-white/15 rounded-2xl p-8 text-center space-y-3 hover:border-sky-400 transition cursor-pointer bg-white/5">
+                    <i class="fa-solid fa-cloud-arrow-up text-4xl text-sky-400"></i>
+                    <p class="text-slate-300 text-sm">Seret & lepas file tugas ke sini, atau klik untuk mengunggah.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="materi" class="page-section max-w-7xl mx-auto pt-6">
+            <div class="glass-card p-8 rounded-3xl space-y-6">
+                <h2 class="text-2xl font-bold text-white">Materi Belajar & Prediksi Soal</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-slate-900/50 p-6 rounded-2xl border border-white/5 space-y-3">
+                        <h4 class="font-bold text-white">Kumpulan Rangkuman</h4>
+                        <p class="text-slate-400 text-xs">Akses ringkuman materi per bab format PDF.</p>
+                        <div class="flex gap-2">
+                            <span class="bg-white/5 px-3 py-1 rounded-lg text-xs border border-white/5 cursor-pointer hover:bg-white/10">Matematika</span>
+                            <span class="bg-white/5 px-3 py-1 rounded-lg text-xs border border-white/5 cursor-pointer hover:bg-white/10">Pemrograman</span>
+                        </div>
+                    </div>
+                    <div class="bg-sky-950/40 p-6 rounded-2xl border border-sky-800/40 space-y-3">
+                        <h4 class="font-bold text-sky-300"><i class="fa-solid fa-fire mr-1"></i> Spill Soal Kuis</h4>
+                        <p class="text-sky-200/70 text-xs">Prediksi kisi-kisi soal untuk ulangan berikutnya.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function changePage(pageId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => {
+                sec.classList.remove('active-page');
+            });
+
+            const targetSection = document.getElementById(pageId);
+            if (targetSection) {
+                targetSection.classList.add('active-page');
+            }
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active-nav');
+            });
+
+            const activeNav = document.getElementById('nav-' + pageId);
+            if (activeNav) {
+                activeNav.classList.add('active-nav');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

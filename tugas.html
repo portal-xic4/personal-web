@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal C4 | Arsip Tugas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .video-background {
+            position: fixed; right: 0; bottom: 0; min-width: 100%; min-height: 100%; z-index: -100; object-fit: cover; filter: brightness(0.4);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.6); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .nav-link { position: relative; color: #94a3b8; transition: color 0.3s ease; }
+        .nav-link:hover, .nav-link.active-nav { color: #f1f5f9; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: #38bdf8; transition: width 0.3s ease; }
+        .nav-link:hover::after, .nav-link.active-nav::after { width: 100%; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen flex flex-col">
+    <video autoplay loop muted playsInline class="video-background">
+        <source src="videobg.mp4" type="video/mp4">
+    </video>
+
+    <header class="sticky top-0 z-50 bg-slate-950/70 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="awal.html" class="text-2xl font-black text-white tracking-tighter">PORTAL<span class="text-sky-400">C4</span></a>
+            <nav class="flex items-center space-x-10 text-sm font-medium tracking-wide">
+                <a href="awal.html" class="nav-link">Beranda</a>
+                <a href="nilai.html" class="nav-link">Nilai & IPK</a>
+                <a href="tugas.html" class="nav-link active-nav">Arsip Tugas</a>
+                <a href="materi.html" class="nav-link">Materi & Soal</a>
+            </nav>
+            <div></div>
+        </div>
+    </header>
+
+    <main class="flex-grow py-12 px-6 max-w-7xl mx-auto w-full">
+        <div class="glass-card p-10 rounded-3xl space-y-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-white">Arsip Foto & Link Tugas</h2>
+                    <p class="text-slate-400 text-sm mt-1">Unggah foto jawaban dari galeri, tautan Google Docs, serta referensi tambahan.</p>
+                </div>
+                <button onclick="toggleForm()" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-5 py-2.5 rounded-xl text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i> Tambah Arsip Baru
+                </button>
+            </div>
+
+            <div id="formContainer" class="hidden bg-slate-900/80 p-6 rounded-2xl border border-white/10 space-y-4">
+                <h3 class="text-lg font-bold text-white border-b border-white/10 pb-3">Formulir Unggah Tugas Baru</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Mata Pelajaran</label>
+                        <input type="text" id="inputMapel" placeholder="Contoh: Matematika Lanjut" class="w-full bg-slate-800 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Materi / Judul Tugas</label>
+                        <input type="text" id="inputMateri" placeholder="Contoh: Bab 4 Integral Substitusi" class="w-full bg-slate-800 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Pilih Foto dari Galeri</label>
+                        <input type="file" id="inputFile" accept="image/*" class="w-full bg-slate-800 border border-white/10 rounded-xl px-4 py-2 text-sm text-slate-300 file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-500 file:text-slate-950 hover:file:bg-sky-400 cursor-pointer">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Link Google Docs (Opsional)</label>
+                        <input type="url" id="inputGdocs" placeholder="https://docs.google.com/..." class="w-full bg-slate-800 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Link Referensi Tambahan (Opsional)</label>
+                        <input type="url" id="inputLink" placeholder="https://..." class="w-full bg-slate-800 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400">
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button onclick="toggleForm()" class="bg-white/5 hover:bg-white/10 text-slate-300 px-4 py-2 rounded-xl text-sm transition">Batal</button>
+                    <button onclick="simpanTugas()" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-6 py-2 rounded-xl text-sm transition">Simpan Arsip</button>
+                </div>
+            </div>
+
+            <div id="daftarTugas" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-slate-900/50 rounded-2xl border border-white/10 overflow-hidden flex flex-col justify-between group hover:border-sky-400/50 transition">
+                    <div class="p-5 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-sky-500/10 text-sky-400 text-xs font-semibold px-3 py-1 rounded-full border border-sky-500/20">Matematika</span>
+                            <span class="text-xs text-slate-500">12 Feb 2026</span>
+                        </div>
+                        <h4 class="font-bold text-white text-base">Bab 4: Integral Substitusi</h4>
+                        <p class="text-slate-400 text-xs">Pengerjaan soal latihan halaman 142.</p>
+                    </div>
+                    <div class="bg-white/5 p-4 border-t border-white/5 flex flex-col gap-2">
+                        <a href="#" target="_blank" class="text-xs text-sky-400 hover:underline flex items-center gap-2"><i class="fa-solid fa-file-image"></i> Lihat Foto Jawaban</a>
+                        <a href="#" target="_blank" class="text-xs text-emerald-400 hover:underline flex items-center gap-2"><i class="fa-solid fa-file-lines"></i> Buka Google Docs</a>
+                        <button onclick="hapusKartu(this)" class="mt-2 text-xs text-rose-400 hover:text-rose-300 flex items-center gap-2 transition pt-1 border-t border-white/5 w-full"><i class="fa-solid fa-trash"></i> Hapus Arsip Ini</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleForm() {
+            document.getElementById('formContainer').classList.toggle('hidden');
+        }
+        function hapusKartu(button) {
+            if(confirm('Apakah Anda yakin ingin menghapus arsip tugas ini?')) {
+                button.closest('.group').remove();
+            }
+        }
+        function simpanTugas() {
+            const mapel = document.getElementById('inputMapel').value;
+            const materi = document.getElementById('inputMateri').value;
+            const fileInput = document.getElementById('inputFile');
+            const gdocs = document.getElementById('inputGdocs').value;
+            const link = document.getElementById('inputLink').value;
+
+            if(!mapel || !materi) {
+                alert('Mata Pelajaran dan Materi wajib diisi!');
+                return;
+            }
+
+            let fileName = "Tidak ada foto";
+            let fileUrl = "#";
+            if(fileInput.files && fileInput.files[0]) {
+                fileName = fileInput.files[0].name;
+                fileUrl = URL.createObjectURL(fileInput.files[0]);
+            }
+
+            const cardHTML = `
+                <div class="bg-slate-900/50 rounded-2xl border border-white/10 overflow-hidden flex flex-col justify-between group hover:border-sky-400/50 transition">
+                    <div class="p-5 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-sky-500/10 text-sky-400 text-xs font-semibold px-3 py-1 rounded-full border border-sky-500/20">${mapel}</span>
+                            <span class="text-xs text-slate-500">Baru saja</span>
+                        </div>
+                        <h4 class="font-bold text-white text-base">${materi}</h4>
+                        <p class="text-slate-400 text-xs">File terlampir: ${fileName}</p>
+                    </div>
+                    <div class="bg-white/5 p-4 border-t border-white/5 flex flex-col gap-2">
+                        ${fileUrl !== '#' ? `<a href="${fileUrl}" target="_blank" class="text-xs text-sky-400 hover:underline flex items-center gap-2"><i class="fa-solid fa-file-image"></i> Lihat Foto (${fileName})</a>` : ''}
+                        ${gdocs ? `<a href="${gdocs}" target="_blank" class="text-xs text-emerald-400 hover:underline flex items-center gap-2"><i class="fa-solid fa-file-lines"></i> Buka Google Docs</a>` : ''}
+                        ${link ? `<a href="${link}" target="_blank" class="text-xs text-amber-400 hover:underline flex items-center gap-2"><i class="fa-solid fa-link"></i> Link Tambahan</a>` : ''}
+                        <button onclick="hapusKartu(this)" class="mt-2 text-xs text-rose-400 hover:text-rose-300 flex items-center gap-2 transition pt-1 border-t border-white/5 w-full"><i class="fa-solid fa-trash"></i> Hapus Arsip Ini</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('daftarTugas').insertAdjacentHTML('afterbegin', cardHTML);
+            document.getElementById('inputMapel').value = '';
+            document.getElementById('inputMateri').value = '';
+            document.getElementById('inputFile').value = '';
+            document.getElementById('inputGdocs').value = '';
+            document.getElementById('inputLink').value = '';
+            toggleForm();
+        }
+    </script>
+</body>
+</html>
